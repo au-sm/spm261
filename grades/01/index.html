@@ -189,7 +189,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
           <ul><li><b>Instagram page: 2 bonus points</b></li><li><b>X (Twitter): 2 bonus points</b></li><li>Up to 4 bonus points in total.</li></ul>
 </div>
         <div class="opp"><span class="tag">Every class</span><h3>Asking Questions on the Slide Decks</h3>
-          <p>0.1 point for every question you submit with the &ldquo;Question?&rdquo; button on a lecture slide (already counted above).</p>
+          <p>0.05 point for every question after October 6 (up to 20 questions, or 1 point, per week) you submit with the &ldquo;Question?&rdquo; button on a lecture slide. You keep the question points you already had through October 6. Recorded question points are already counted above.</p>
           <ul><li>Enter your full name so the question is credited to you.</li></ul></div>
         <div class="opp"><span class="tag">Live</span><h3>Class Coin Exchange</h3>
           <p>Coins granted in class ride Bitcoin at 10&times; leverage; your current total is already counted above and keeps moving until your coins are sold.</p></div>
@@ -217,6 +217,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const f1 = x => (Math.round(x*10)/10).toFixed(1);
+  const f2 = x => (Math.round(x*100)/100).toFixed(2);   // bonus points: questions are worth 0.05 each
   const letter = pct => { const r = Math.round(pct); for (const [l,c] of SCALE) if (r >= c) return l; return 'F'; };   // grades round to the nearest whole number (89.5 -> 90)
   const catOf = n => { for (const c of CATS) if (c[2].test(n)) return c[0]; return 'Other'; };
 
@@ -254,7 +255,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
     const els = tr.querySelectorAll('.pseg');
     segs.forEach((s, i) => setTimeout(() => { els[i].style.width = s.w + '%'; }, 150 + i * 450));
     $('pkey').innerHTML = '<span><i style="background:var(--navy)"></i>Earned <b>' + f1(earned) + '</b></span>' +
-      '<span><i style="background:repeating-linear-gradient(45deg,#e6a817 0 4px,#f4c654 4px 8px)"></i>Bonus <b>' + f1(bonus) + '</b></span>' +
+      '<span><i style="background:repeating-linear-gradient(45deg,#e6a817 0 4px,#f4c654 4px 8px)"></i>Bonus <b>' + f2(bonus) + '</b></span>' +
       '<span><i style="background:#9ec2ea"></i>Expected from remaining work <b>' + f1(expRest) + '</b></span>' +
       (pot ? '<span><i style="border:2px dashed var(--green)"></i>Possible bonus <b>' + f1(pot) + '</b></span>' : '');
   }
@@ -293,11 +294,11 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
 
     $('nm').textContent = d.name;
     $('meta').textContent = (d.section || '') + (d.updated ? ' · Grades last updated ' + d.updated : '');
-    $('t-earned').innerHTML = f1(earned + bonus) + ' <small>/ ' + f1(gPoss) + ' graded</small>';
-    $('t-earned-d').textContent = 'Includes +' + f1(bonus) + ' bonus · ' + f1(remaining) + ' of 100 course points still to come';
+    $('t-earned').innerHTML = f2(earned + bonus) + ' <small>/ ' + f1(gPoss) + ' graded</small>';
+    $('t-earned-d').textContent = 'Includes +' + f2(bonus) + ' bonus · ' + f1(remaining) + ' of 100 course points still to come';
     $('t-cur').innerHTML = Math.round(curPct) + '%<span class="letter">' + letter(curPct) + '</span>';
-    $('t-bonus').innerHTML = '+' + f1(bonus) + ' <small>pts</small>';
-    $('t-bonus-d').textContent = d.bonus.length ? d.bonus.map(b => (/coin/i.test(b.name) ? 'Coins' : /question/i.test(b.name) ? 'Questions' : b.name) + ' ' + f1(b.points)).join(' · ') : 'None yet';
+    $('t-bonus').innerHTML = '+' + f2(bonus) + ' <small>pts</small>';
+    $('t-bonus-d').textContent = d.bonus.length ? d.bonus.map(b => (/coin/i.test(b.name) ? 'Coins' : /question/i.test(b.name) ? 'Questions' : b.name) + ' ' + f2(b.points)).join(' · ') : 'None yet';
     $('t-proj').innerHTML = '<div style="font-size:13px;color:var(--muted);font-weight:600">With what you have</div>' + Math.round(proj) + '%<span class="letter">' + letter(proj) + '</span>';
     $('t-proj-d').textContent = 'Exam 2 at your exam average (' + Math.round(examRate*100) + '%), other work at your assignment average (' + Math.round(otherRate*100) + '%)';
     $('t-proj-all').innerHTML = (socialLeft + soccerLeft) ? '<div style="font-size:13px;color:var(--muted);font-weight:600;margin-top:10px">With Soccer League, Social Media &amp; question bonuses</div><span style="font:700 30px/1.15 var(--font);color:var(--green)">' + Math.round(projAll) + '%</span><span class="letter" style="background:var(--green)">' + letter(projAll) + '</span><div class="d">+' + socialLeft + ' Social Media, about +' + soccerLeft + ' Soccer League; question points you already earned are included</div>' : '';
@@ -311,7 +312,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
       else chip = '<span class="chip need">' + f1(need) + '%</span>';
       return '<tr' + (l === projLetter ? ' class="cur"' : '') + '><td><b>' + l + '</b></td><td class="num">' + cut + '+</td><td class="num">' + chip + '</td><td>' + (l === projLetter ? '<span class="sub">on pace</span>' : '') + '</td></tr>';
     }).join('');
-    $('need-note').textContent = 'Based on ' + f1(remaining) + ' remaining points, including Exam 2 (20 points). Your ' + f1(bonus) + ' bonus points are already counted.';
+    $('need-note').textContent = 'Based on ' + f1(remaining) + ' remaining points, including Exam 2 (20 points). Your ' + f2(bonus) + ' bonus points are already counted.';
 
     const byCat = {};
     d.items.forEach(i => { const c = catOf(i.name); (byCat[c] = byCat[c] || []).push(i); });
@@ -330,7 +331,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
         '</td><td class="num">' + f1(i.possible) + '</td></tr>').join('');
       return '<details open><summary>' + esc(c) + '</summary><table><thead><tr><th>Assignment</th><th class="num">Score</th><th class="num">Out of</th></tr></thead><tbody>' + rows + '</tbody></table></details>';
     }).join('') + (d.bonus.length ? '<details open><summary>Bonus (extra credit)</summary><table><tbody>' +
-      d.bonus.map(b => '<tr><td>' + esc(b.name) + '</td><td class="num">+' + f1(b.points) + '</td><td class="num"></td></tr>').join('') + '</tbody></table></details>' : '');
+      d.bonus.map(b => '<tr><td>' + esc(b.name) + '</td><td class="num">+' + f2(b.points) + '</td><td class="num"></td></tr>').join('') + '</tbody></table></details>' : '');
 
     $('login').style.display = 'none'; $('dash').style.display = 'block';
     drawGauge(curPct, proj, projAll);
