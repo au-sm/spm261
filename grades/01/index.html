@@ -278,6 +278,11 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
       betMain.points = betM9.points; betMain.possible = betM9.possible; betMain.excused = betM9.excused;
       d.items = d.items.filter(i => i !== betM9);
     }
+    // Baseball Analytics 1 is a handwritten class note; Baseball Analytics 2 is Quiz #10.
+    d.items.forEach(i => {
+      if (/in-class assignments.*baseball analytics 1\b/i.test(i.name)) i.name = 'Module 10 | Handwritten Class Note - Baseball Analytics 1';
+      else if (/in-class assignments.*baseball analytics 2\b/i.test(i.name)) i.name = 'Module 10 | [Quiz #10] Baseball Analytics 2';
+    });
     const graded = d.items.filter(i => i.points !== null);
     const earned = graded.reduce((s,i) => s + i.points, 0);
     const gPoss = graded.reduce((s,i) => s + i.possible, 0);
