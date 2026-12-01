@@ -316,6 +316,8 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
 
     const byCat = {};
     d.items.forEach(i => { const c = catOf(i.name); (byCat[c] = byCat[c] || []).push(i); });
+    const quizNo = i => { const m = /quiz\s*#?\s*(\d+)/i.exec(i.name); return m ? Number(m[1]) : 999; };
+    if (byCat['Quizzes']) byCat['Quizzes'].sort((x, y) => quizNo(x) - quizNo(y));   // list quizzes in number order
     $('cats').innerHTML = CATS.concat([['Other',0]]).filter(c => c[1] || byCat[c[0]]).map(([c,max]) => {
       const list = byCat[c] || [];
       const g = list.filter(i => i.points !== null);
