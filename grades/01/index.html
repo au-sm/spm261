@@ -271,6 +271,13 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
     setTimeout(() => $('rings').querySelectorAll('.val').forEach(v => { v.style.strokeDasharray = v.dataset.len + ' 999'; }), 300);
   }
   function render(d){
+    // "Sports Betting" and "Module 9 | Assignment - Sports Betting" are the same assignment: show it once, with the Module 9 score.
+    const betMain = d.items.find(i => /^\s*sports betting\s*$/i.test(i.name));
+    const betM9 = d.items.find(i => /module 9\b.*assignment.*sports betting/i.test(i.name));
+    if (betMain && betM9) {
+      betMain.points = betM9.points; betMain.possible = betM9.possible; betMain.excused = betM9.excused;
+      d.items = d.items.filter(i => i !== betM9);
+    }
     const graded = d.items.filter(i => i.points !== null);
     const earned = graded.reduce((s,i) => s + i.points, 0);
     const gPoss = graded.reduce((s,i) => s + i.possible, 0);
