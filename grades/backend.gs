@@ -42,9 +42,11 @@ var COIN_API = 'https://script.google.com/macros/s/AKfycbwDxIRDAcZru9LEvOoVpWWNf
 function doGet(e) {
   var p = (e && e.parameter) || {};
   try {
-    if (p.action !== 'grade') return json_({ ok: false, error: 'unknown action' });
     var section = p.section === '01' ? '01' : '02';
-    return json_(lookup_(String(p.login || '').trim().toLowerCase(), String(p.pin || '').trim(), section));
+    var login = String(p.login || '').trim().toLowerCase(), pin = String(p.pin || '').trim();
+    if (p.action === 'final') return json_(finalLookup_(login, pin, section));
+    if (p.action !== 'grade') return json_({ ok: false, error: 'unknown action' });
+    return json_(lookup_(login, pin, section));
   } catch (err) {
     return json_({ ok: false, error: 'server error' });
   }
@@ -107,6 +109,44 @@ function lookup_(login, pin, section) {
     items: items,
     bonus: bonus
   };
+}
+
+/* FINAL GRADES (au-sm.github.io/spm261/final_grades/01/): tab "Final" in the same Sheet.
+ *  row 1 = headers: Student | SIS Login ID | Final Grade | Total Points | Dropped Quizzes | <items...>
+ *  row 2 = Points Possible;  rows 3+ = one row per student.
+ * Returns only the signed-in student's row (same PIN check and lockout as the grade lookup). */
+function finalLookup_(login, pin, section) {
+  if (!login || !pin) return { ok: false, error: 'Enter your username and PIN.' };
+  var cache = CacheService.getScriptCache(), key = 'fail_' + section + '_' + login;
+  var fails = Number(cache.get(key) || 0);
+  if (fails >= MAX_FAILS) return { ok: false, error: 'Too many attempts. Try again in 15 minutes.' };
+  var props = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('SHEET_ID_' + section) || (section === '02' ? props.getProperty('SHEET_ID') : null);
+  if (!sheetId) return { ok: false, error: 'Final grades for this section are not available yet.' };
+  var ss = SpreadsheetApp.openById(sheetId);
+  var pins = ss.getSheetByName('PINs').getDataRange().getDisplayValues(), good = false;
+  for (var i = 1; i < pins.length; i++) {
+    if (String(pins[i][0]).trim().toLowerCase() === login && String(pins[i][1]).trim() === pin) { good = true; break; }
+  }
+  if (!good) { cache.put(key, String(fails + 1), LOCK_SECONDS); return { ok: false, error: 'Username or PIN is incorrect.' }; }
+  cache.remove(key);
+  var sh = ss.getSheetByName('Final');
+  if (!sh) return { ok: false, error: 'Final grades are not posted yet.' };
+  var v = sh.getDataRange().getDisplayValues(), head = v[0], poss = v[1];
+  var lc = head.indexOf('SIS Login ID'), row = null;
+  for (var r = 2; r < v.length; r++) if (String(v[r][lc]).trim().toLowerCase() === login) { row = v[r]; break; }
+  if (!row) return { ok: false, error: 'No final grade found for this username.' };
+  var out = { ok: true, items: [] };
+  for (var c = 0; c < head.length; c++) {
+    var h = String(head[c]).trim();
+    if (c === lc || !h) continue;
+    if (h === 'Student') { var parts = String(row[c]).split(','); out.name = parts.length > 1 ? parts[1].trim() + ' ' + parts[0].trim() : row[c]; }
+    else if (h === 'Final Grade') out.grade = row[c];
+    else if (h === 'Total Points') out.total = row[c];
+    else if (h === 'Dropped Quizzes') out.dropped = String(row[c]).split(';').map(function (x) { return x.trim(); }).filter(String);
+    else out.items.push({ name: h, possible: poss[c], points: row[c] });
+  }
+  return out;
 }
 
 function coinBonus_(coinName, section) {
