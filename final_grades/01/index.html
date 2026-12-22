@@ -80,7 +80,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
       <button id="out" type="button">Sign out</button>
     </div>
     <div class="hero">
-      <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d">Your official letter grade for the course</div></div>
+      <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d" id="t-grade-d">Your official letter grade for the course</div></div>
       <div class="tile"><div class="k">Total points</div><div class="v" id="t-total"></div><div class="d">All graded work, best 10 quizzes, Soccer League Simulation</div></div>
     </div>
     <div class="card">
@@ -116,11 +116,15 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
   const catOf = n => { for (const c of CATS) if (c[1].test(n)) return c[0]; return 'Other'; };
 
   function render(d){
+    const og = d.items.find(i => /^original grade$/i.test(i.name));   // letter before the curve (only for curved grades)
+    d.items = d.items.filter(i => i !== og);
+    const original = og && String(og.points).trim();
     const dropped = new Set(d.dropped || []);
     const by = {};
     d.items.forEach(i => { const c = catOf(i.name); (by[c] = by[c] || []).push(i); });
     $('nm').textContent = d.name;
     $('t-grade').textContent = d.grade || '—';
+    $('t-grade-d').innerHTML = (original && original !== d.grade) ? 'Curved up from <b>' + esc(original) + '</b> (your grade before the curve)' : 'Your official letter grade for the course';
     $('t-total').textContent = d.total ? fmt(num(d.total)) : '—';
     let rows = '';
     CATS.concat([['Other']]).forEach(([c]) => {
