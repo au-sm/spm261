@@ -82,7 +82,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
     <div class="hero">
       <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d">Your official letter grade for the course</div></div>
       <div class="tile g" id="t-orig-tile" hidden><div class="k">Curved up from</div><div class="v" id="t-orig"></div><div class="d">Your letter grade before the curve</div></div>
-      <div class="tile"><div class="k">Total points</div><div class="v" id="t-total"></div><div class="d">All graded work, best 10 quizzes, Soccer League Simulation</div></div>
+      <div class="tile"><div class="k">Total points</div><div class="v" id="t-total"></div><div class="d">All graded work, best 10 quizzes, soccer, coin, social media and slide-deck questions</div></div>
     </div>
     <div class="card">
       <h2>Points by category</h2>
@@ -92,7 +92,7 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
       <h2>Points per assignment</h2>
       <div id="items"></div>
     </div>
-    <p class="foot">How your total is calculated: all graded assignments, your 10 best of 13 quiz scores (your 3 lowest are dropped and shown crossed out), and your Soccer League Simulation score (curved, out of 10), minus any absence penalty. Final letter grades include the class curve.</p>
+    <p class="foot">How your total is calculated: all graded assignments, your 10 best of 13 quiz scores (your 3 lowest are dropped and shown crossed out), your Soccer League Simulation score (curved, out of 10), and your Coin Exchange, Social Media Following and slide-deck question points, minus any absence penalty. Final letter grades include the class curve.</p>
   </section>
 </main>
 <script src="config.js"></script>
@@ -108,6 +108,9 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
     ['Exam 1', /^exam 1/i],
     ['Exam 2', /^exam 2/i],
     ['Soccer League Simulation', /soccer/i],
+    ['Coin Exchange', /coin exchange/i],
+    ['Social Media Following', /social media/i],
+    ['Asking Questions on Slidedeck', /asking questions/i],
     ['Absence Penalty', /absence/i]
   ];
   const $ = id => document.getElementById(id);
