@@ -34,7 +34,7 @@ h2{font-size:16px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.08em;
 #dash{display:none}
 .hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .hdr button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px var(--font);cursor:pointer;color:var(--muted)}
-.hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
 .tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .tile .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
 .tile .v{font:800 44px/1.1 var(--font);margin-top:6px;font-variant-numeric:tabular-nums}
@@ -80,7 +80,8 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
       <button id="out" type="button">Sign out</button>
     </div>
     <div class="hero">
-      <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d" id="t-grade-d">Your official letter grade for the course</div></div>
+      <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d">Your official letter grade for the course</div></div>
+      <div class="tile" id="t-orig-tile" hidden><div class="k">Curved up from</div><div class="v" id="t-orig" style="color:var(--muted)"></div><div class="d">Your letter grade before the curve</div></div>
       <div class="tile"><div class="k">Total points</div><div class="v" id="t-total"></div><div class="d">All graded work, best 10 quizzes, Soccer League Simulation</div></div>
     </div>
     <div class="card">
@@ -124,7 +125,9 @@ details summary{cursor:pointer;padding:10px 0;font-weight:600}
     d.items.forEach(i => { const c = catOf(i.name); (by[c] = by[c] || []).push(i); });
     $('nm').textContent = d.name;
     $('t-grade').textContent = d.grade || '—';
-    $('t-grade-d').innerHTML = (original && original !== d.grade) ? 'Curved up from <b>' + esc(original) + '</b> (your grade before the curve)' : 'Your official letter grade for the course';
+    const curved = !!(original && original !== d.grade);
+    $('t-orig-tile').hidden = !curved;
+    $('t-orig').textContent = curved ? original : '';
     $('t-total').textContent = d.total ? fmt(num(d.total)) : '—';
     let rows = '';
     CATS.concat([['Other']]).forEach(([c]) => {
