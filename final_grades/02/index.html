@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPM 261.02 · Final Grade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f6fa;--card:#fff;--ink:#16213a;--muted:#5f6b85;--line:#e3e7ef;--navy:#1f2a44;--accent:#c8102e;--green:#1f8a5b;--amber:#c27c0e;--red:#c8102e;--blue:#2f6fb5;
+  --font:'Inter',system-ui,-apple-system,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font)}
+header.top{background:var(--navy);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;border-bottom:3px solid var(--accent)}
+header.top a{color:#fff;text-decoration:none;font-weight:600;font-size:13px;border:1px solid rgba(255,255,255,.3);padding:5px 11px;border-radius:999px}
+header.top .t{font-weight:700;letter-spacing:.02em}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:0 8px 24px -18px rgba(22,33,58,.35)}
+h1{font-size:26px;margin:0 0 4px}
+h2{font-size:16px;margin:0 0 12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.sub{color:var(--muted);font-size:13px;margin:0}
+/* login */
+#login{max-width:420px;margin:40px auto}
+#login label{display:block;font-weight:600;font-size:13px;margin:14px 0 6px}
+#login input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:9px;font:15px var(--font)}
+#login input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,181,.15)}
+#login button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:9px;background:var(--navy);color:#fff;font:600 15px var(--font);cursor:pointer}
+#login button:disabled{opacity:.6}
+#msg{min-height:20px;margin-top:12px;font-size:13px;color:var(--red)}
+.note{font-size:12.5px;color:var(--muted);margin-top:14px}
+/* final */
+#dash{display:none}
+.hdr{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.hdr button{background:none;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font:600 13px var(--font);cursor:pointer;color:var(--muted)}
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:18px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.tile .k{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.tile .v{font:800 44px/1.1 var(--font);margin-top:6px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+.tile.g .v{color:var(--navy)}
+table{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+#items th:nth-child(2),#items td:nth-child(2){width:90px} #items th:nth-child(3),#items td:nth-child(3){width:80px}
+td{overflow-wrap:anywhere}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:800;border-top:2px solid var(--ink);border-bottom:0}
+tr.pen td{color:var(--red);font-weight:600}
+tr.drop td{color:var(--muted)} tr.drop td:first-child{text-decoration:line-through}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;font-weight:700;background:#edf0f6;color:var(--muted);margin-left:6px;text-decoration:none}
+details{border-top:1px solid var(--line)}
+details summary{cursor:pointer;padding:10px 0;font-weight:600}
+.foot{font-size:12.5px;color:var(--muted);margin-top:18px;line-height:1.6}
+.card+.card{margin-top:18px}
+@media (max-width:560px){.hero{grid-template-columns:1fr}.card{padding:16px 14px}th,td{padding:7px 5px}}
+</style>
+</head>
+<body>
+<header class="top"><span class="t">SPM 261.02 · Final Grade</span></header>
+<main>
+  <section id="login" class="card">
+    <h1>Your final grade</h1><p class="sub" style="margin-bottom:6px"><b>Section 02</b> (SPM 261.02 Introduction to Sport Management)</p>
+    <p class="sub">Only you can see your grade. Enter your Arcadia username and your 4-digit Soccer League team PIN.</p>
+    <form id="f">
+      <label for="u">Arcadia username</label>
+      <input id="u" autocomplete="username" placeholder="e.g. jsmith_01" required>
+      <label for="p">Soccer League team PIN</label>
+      <input id="p" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <button id="go" type="submit">View my final grade</button>
+      <div id="msg" role="alert"></div>
+    </form>
+    <p class="note">Your username is the part of your Arcadia email before the @.</p>
+  </section>
+
+  <section id="dash">
+    <div class="hdr">
+      <div><h1 id="nm"></h1><p class="sub">SPM 261.02 · Fall 2026 · Final grade</p></div>
+      <button id="out" type="button">Sign out</button>
+    </div>
+    <div class="hero">
+      <div class="tile g"><div class="k">Final grade</div><div class="v" id="t-grade"></div><div class="d">Your official letter grade for the course</div></div>
+      <div class="tile g" id="t-orig-tile" hidden><div class="k">Curved up from</div><div class="v" id="t-orig"></div><div class="d">Your letter grade before the curve</div></div>
+      <div class="tile"><div class="k">Total points</div><div class="v" id="t-total"></div><div class="d">All graded work, best 10 quizzes, soccer, coin, social media and slide-deck questions</div></div>
+    </div>
+    <div class="card">
+      <h2>Points by category</h2>
+      <table><thead><tr><th>Category</th><th class="num">Points</th></tr></thead><tbody id="cats"></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Points per assignment</h2>
+      <div id="items"></div>
+    </div>
+    <p class="foot">How your total is calculated: all graded assignments, your 10 best of 13 quiz scores (your 3 lowest are dropped and shown crossed out), your Soccer League Simulation score (curved, out of 10), and your Coin Exchange, Social Media Following and slide-deck question points, minus any absence penalty. Final letter grades include the class curve.</p>
+  </section>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+  const CATS = [
+    ['Career Planning Portfolio', /^career plan|^resume/i],
+    ['YouTube Interview Project', /^interview/i],
+    ['Sports Technology Presentation', /sports tech/i],
+    ['Sports Betting Contest', /sports betting/i],
+    ['Quizzes (best 10 of 13)', /^quiz/i],
+    ['Class Participation (handwritten notes)', /^note/i],
+    ['Exam 1', /^exam 1/i],
+    ['Exam 2', /^exam 2/i],
+    ['Soccer League Simulation', /soccer/i],
+    ['Coin Exchange', /coin exchange/i],
+    ['Social Media Following', /social media/i],
+    ['Asking Questions on Slidedeck', /asking questions/i],
+    ['Absence Penalty', /absence/i]
+  ];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const num = s => { const n = parseFloat(String(s).replace(/[^0-9.\-]/g, '')); return isNaN(n) ? null : n; };
+  const fmt = x => (Math.round(x * 100) / 100).toString();
+  const catOf = n => { for (const c of CATS) if (c[1].test(n)) return c[0]; return 'Other'; };
+
+  function render(d){
+    const og = d.items.find(i => /^original grade$/i.test(i.name));   // letter before the curve (only for curved grades)
+    d.items = d.items.filter(i => i !== og);
+    const original = og && String(og.points).trim();
+    const dropped = new Set(d.dropped || []);
+    const by = {};
+    d.items.forEach(i => { const c = catOf(i.name); (by[c] = by[c] || []).push(i); });
+    $('nm').textContent = d.name;
+    $('t-grade').textContent = d.grade || '—';
+    const curved = !!(original && original !== d.grade);
+    $('t-orig-tile').hidden = !curved;
+    $('t-orig').textContent = curved ? original : '';
+    $('t-total').textContent = d.total ? fmt(num(d.total)) : '—';
+    let rows = '';
+    CATS.concat([['Other']]).forEach(([c]) => {
+      const list = by[c]; if (!list) return;
+      const pts = list.reduce((s, i) => s + (dropped.has(i.name) ? 0 : (num(i.points) || 0)), 0);
+      if (/absence/i.test(c) && !pts) return;              // no penalty: hide the row
+      rows += '<tr' + (pts < 0 ? ' class="pen"' : '') + '><td>' + esc(c) + '</td><td class="num">' + fmt(pts) + '</td></tr>';
+    });
+    $('cats').innerHTML = rows + '<tr class="tot"><td>Total</td><td class="num">' + (d.total ? fmt(num(d.total)) : '—') + '</td></tr>';
+    $('items').innerHTML = CATS.concat([['Other']]).filter(([c]) => by[c] && !(/absence/i.test(c) && !by[c].some(i => num(i.points)))).map(([c]) =>
+      '<details open><summary>' + esc(c) + '</summary><table><thead><tr><th>Assignment</th><th class="num">Score</th><th class="num">Out of</th></tr></thead><tbody>' +
+      by[c].map(i => { const dr = dropped.has(i.name), p = num(i.points), o = num(i.possible);
+        return '<tr' + (dr ? ' class="drop"' : '') + '><td>' + esc(i.name) + (dr ? ' <span class="chip">dropped</span>' : '') + '</td><td class="num">' + (p === null ? '—' : fmt(p)) + '</td><td class="num">' + (o === null ? '' : fmt(o)) + '</td></tr>'; }).join('') +
+      '</tbody></table></details>').join('');
+    $('login').style.display = 'none'; $('dash').style.display = 'block';
+  }
+
+  $('f').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const msg = $('msg'), btn = $('go');
+    if (!window.GRADES_API) { msg.textContent = 'Grade lookup is not connected yet.'; return; }
+    btn.disabled = true; btn.textContent = 'Checking…'; msg.textContent = '';
+    try {
+      const u = $('u').value.trim().replace(/@.*$/, '');
+      const r = await fetch(window.GRADES_API + '?action=final&section=02&login=' + encodeURIComponent(u) + '&pin=' + encodeURIComponent($('p').value.trim()));
+      const d = await r.json();
+      if (!d.ok) msg.textContent = (d.error === 'unknown action') ? 'Final grades are not posted yet.' : (d.error || 'Could not load your grade.');
+      else { $('p').value = ''; render(d); }
+    } catch (e) { msg.textContent = 'Could not reach the grade server. Check your connection and try again.'; }
+    btn.disabled = false; btn.textContent = 'View my final grade';
+  });
+  $('out').addEventListener('click', () => { location.reload(); });
+  window.SPM_FINAL_RENDER = render;   // used only by local preview tests
+})();
+</script>
+</body>
+</html>
